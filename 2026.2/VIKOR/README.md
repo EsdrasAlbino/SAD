@@ -49,6 +49,14 @@ npm start          # serve o build de produção
 
 ## Formulação implementada
 
+### Referência metodológica
+
+A referência metodológica principal da formulação VIKOR adotada neste projeto é:
+
+> OPRICOVIC, S.; TZENG, G.-H. **Compromise solution by MCDM methods: A comparative analysis of VIKOR and TOPSIS**. *European Journal of Operational Research*, v. 156, n. 2, p. 445–455, 2004. DOI: [10.1016/S0377-2217(03)00020-1](https://doi.org/10.1016/S0377-2217(03)00020-1).
+
+Os cálculos descritos a seguir seguem essa referência. O cenário inicial de seleção de fornecedores usado pela aplicação e neste README é um **exemplo didático**, distinto do caso numérico apresentado no artigo; sua origem não é atribuída ao artigo.
+
 Para cada critério `j` e alternativa `i`:
 
 ```text
