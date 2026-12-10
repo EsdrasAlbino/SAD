@@ -230,4 +230,4 @@ Os testes em `src/lib/__tests__/` cobrem:
 
 ## Autores
 
-- Antonio Marcelo
+- Antonio Marcelo Barreto
