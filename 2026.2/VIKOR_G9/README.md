@@ -2,24 +2,21 @@
 
 Aplicação didática e funcional do método **VIKOR** (VIseKriterijumska Optimizacija I Kompromisno Resenje) construída com Next.js App Router, TypeScript estrito, Tailwind CSS e KaTeX. Todo o cálculo acontece no navegador; não há backend, autenticação nem envio de dados.
 
-## Acesso em produção
+## Como executar localmente
 
-A aplicação está rodando em produção em [vikor-sad-ufpe.vercel.app](https://vikor-sad-ufpe.vercel.app/).
+Pré-requisitos: Node.js 20.9+ e npm.
 
-[Apresentação no Canva](https://canva.link/jpl80ekn16fkeoh)
-
-A aplicação abre com um exemplo de **seleção de fornecedores** já carregado, que pode ser personalizado. Também é possível iniciar um cenário vazio do zero ou gerenciar e importar cenários. A interface recalcula ideais, desvios, S, R, Q, C1, C2 e o conjunto de compromisso em tempo real, mostrando as fórmulas com os valores substituídos.
-
-## Como rodar
-
-Requisitos: Node.js 20+ e npm.
+A partir da raiz deste repositório (SAD):
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
+cd 2026.2/VIKOR_G9
+npm ci
+npm run dev
 ```
 
-Validação completa:
+Depois, abra [http://localhost:3000](http://localhost:3000) no navegador.
+
+Validação completa, também a partir de `2026.2/VIKOR_G9`:
 
 ```bash
 npm test           # Vitest: motor, validação e importação/exportação
@@ -27,12 +24,20 @@ npm run typecheck  # tsc --noEmit
 npm run build      # build de produção do Next.js
 ```
 
-Outros comandos:
+Outros comandos úteis:
 
 ```bash
 npm run test:watch
 npm start          # serve o build de produção
 ```
+
+## Acesso em produção
+
+A aplicação está rodando em produção em [vikor-sad-ufpe.vercel.app](https://vikor-sad-ufpe.vercel.app/).
+
+[Apresentação no Canva](https://canva.link/jpl80ekn16fkeoh)
+
+A aplicação abre com um exemplo de **seleção de fornecedores** já carregado, que pode ser personalizado. Também é possível iniciar um cenário vazio do zero ou gerenciar e importar cenários. A interface recalcula ideais, desvios, S, R, Q, C1, C2 e o conjunto de compromisso em tempo real, mostrando as fórmulas com os valores substituídos.
 
 ## O que a aplicação faz
 
