@@ -1,0 +1,19 @@
+# Blueprint do Render para a API (FastAPI). No Render: New > Blueprint > este repositório.
+services:
+  - type: web
+    name: promethee-api
+    runtime: python
+    plan: free
+    rootDir: 2026.2/PROMETHEE/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      # Endereço do frontend na Vercel (separe vários com vírgula)
+      - key: CORS_ORIGINS
+        sync: false
+      # Libera também os links de pré-visualização da Vercel
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
