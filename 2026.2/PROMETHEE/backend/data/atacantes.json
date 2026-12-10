@@ -1,0 +1,31 @@
+{
+  "id": "atacantes",
+  "title": "Qual atacante contratar? (exemplo do seminário)",
+  "source": "Exemplo fictício criado pela equipe no seminário, no formato do caso das 6 usinas de Brans, Vincke & Mareschal (1986).",
+  "alternatives": ["A", "B", "C", "D", "E", "F"],
+  "criteria": [
+    {"name": "Gols por jogo", "weight": 1, "sense": "max", "fn_type": 3, "p": 0.3},
+    {"name": "Assistências na temporada", "weight": 1, "sense": "max", "fn_type": 2, "q": 2},
+    {"name": "Salário (R$ mil/mês)", "weight": 1, "sense": "min", "fn_type": 5, "q": 50, "p": 300},
+    {"name": "Idade (anos)", "weight": 1, "sense": "min", "fn_type": 4, "q": 1, "p": 4},
+    {"name": "Lesões na temporada", "weight": 1, "sense": "min", "fn_type": 1},
+    {"name": "Nota do olheiro (0 a 10)", "weight": 1, "sense": "max", "fn_type": 6, "s": 1}
+  ],
+  "matrix": [
+    [0.75, 9, 380, 29, 1, 8.8],
+    [0.55, 5, 120, 26, 0, 7.6],
+    [0.70, 8, 200, 25, 0, 8.4],
+    [0.45, 4, 260, 30, 2, 7.0],
+    [0.40, 6, 150, 23, 1, 7.2],
+    [0.50, 3, 340, 32, 3, 7.3]
+  ],
+  "published": {
+    "reference": "Seminário PROMETHEE, slides 10 e 11",
+    "phi_plus": {"C": 0.509, "A": 0.432, "B": 0.309, "E": 0.285, "D": 0.069, "F": 0.018},
+    "phi_minus": {"C": 0.029, "A": 0.212, "B": 0.148, "E": 0.244, "D": 0.438, "F": 0.552},
+    "phi": {"C": 0.481, "A": 0.220, "B": 0.161, "E": 0.041, "D": -0.369, "F": -0.534},
+    "ranking_ii": ["C", "A", "B", "E", "D", "F"],
+    "incomparable_i": [["A", "B"]],
+    "gaia_delta": 0.924
+  }
+}

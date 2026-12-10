@@ -1,0 +1,38 @@
+{
+  "id": "usinas_1986",
+  "title": "Seleção de usinas hidrelétricas (Brans, Vincke & Mareschal, 1986)",
+  "source": "Brans, J. P.; Vincke, Ph.; Mareschal, B. How to select and how to rank projects: the PROMETHEE method. European Journal of Operational Research 24 (1986) 228–238. DOI 10.1016/0377-2217(86)90044-5.",
+  "alternatives": ["A1", "A2", "A3", "A4", "A5", "A6"],
+  "criteria": [
+    {"name": "Mão de obra", "weight": 1, "sense": "min", "fn_type": 2, "q": 10},
+    {"name": "Potência (MW)", "weight": 1, "sense": "max", "fn_type": 3, "p": 30},
+    {"name": "Custo de construção (10⁹ $)", "weight": 1, "sense": "min", "fn_type": 5, "q": 0.5, "p": 5},
+    {"name": "Custo de manutenção (10⁶ $)", "weight": 1, "sense": "min", "fn_type": 4, "q": 1, "p": 6},
+    {"name": "Vilarejos a evacuar", "weight": 1, "sense": "min", "fn_type": 1},
+    {"name": "Nível de segurança", "weight": 1, "sense": "max", "fn_type": 6, "s": 5}
+  ],
+  "matrix": [
+    [80, 90, 6, 5.4, 8, 5],
+    [65, 58, 2, 9.7, 1, 1],
+    [83, 60, 4, 7.2, 4, 7],
+    [40, 80, 10, 7.5, 7, 10],
+    [52, 72, 6, 2.0, 3, 8],
+    [94, 96, 7, 3.6, 5, 6]
+  ],
+  "published": {
+    "reference": "Valores do exemplo de 1986 como reproduzidos em material de curso e em implementações abertas (ver docs/replicacao.md). Conferir com o PDF do artigo.",
+    "note": "O artigo de 1986 apresenta os fluxos como somas sobre as outras 5 alternativas; aqui eles aparecem divididos por n − 1 = 5, como em Brans & Mareschal (2005).",
+    "pi": [
+      [null, 0.296, 0.250, 0.268, 0.100, 0.185],
+      [0.462, null, 0.389, 0.333, 0.296, 0.500],
+      [0.236, 0.180, null, 0.333, 0.056, 0.429],
+      [0.399, 0.505, 0.305, null, 0.223, 0.212],
+      [0.444, 0.515, 0.487, 0.380, null, 0.448],
+      [0.286, 0.399, 0.250, 0.432, 0.133, null]
+    ],
+    "phi_sum": {"A1": -0.728, "A2": 0.085, "A3": -0.447, "A4": -0.102, "A5": 1.466, "A6": -0.274},
+    "phi": {"A1": -0.1456, "A2": 0.017, "A3": -0.0894, "A4": -0.0204, "A5": 0.2932, "A6": -0.0548},
+    "ranking_ii": ["A5", "A2", "A4", "A6", "A3", "A1"],
+    "incomparable_i": [["A1", "A2"], ["A2", "A3"], ["A2", "A4"], ["A2", "A6"], ["A3", "A4"], ["A3", "A6"]]
+  }
+}
