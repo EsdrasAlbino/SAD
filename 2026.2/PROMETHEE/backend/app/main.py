@@ -10,6 +10,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
+from .comparacao import compare
 from .gaia import gaia
 from .io_csv import parse_problem_csv, problem_to_csv, result_to_csv
 from .promethee import FUNCTION_NAMES, REQUIRED_PARAMS, PrometheeError, solve
@@ -54,11 +55,13 @@ EXAMPLES = _load_examples()
 
 
 def run(problem: Problem) -> dict:
-    result = solve(problem.alternatives, [c.to_core() for c in problem.criteria], problem.matrix)
+    criteria = [c.to_core() for c in problem.criteria]
+    result = solve(problem.alternatives, criteria, problem.matrix)
     out = result.to_dict()
     out["gaia"] = gaia(result.unicriterion, result.weights)
     out["stability"] = stability(result.alternatives, result.criteria, result.unicriterion,
                                  result.weights, result.ranking)
+    out["comparison"] = compare(result, criteria, problem.matrix)
     return out
 
 

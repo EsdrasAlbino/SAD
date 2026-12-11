@@ -21,6 +21,7 @@ def test_solve_atacantes():
     assert [r["alternative"] for r in res["ranking"]] == ["C", "A", "B", "E", "D", "F"]
     assert abs(res["gaia"]["delta"] - 0.924) < 1e-3
     assert len(res["stability"]) == 6
+    assert res["comparison"]["champion"] == "C"
 
 
 def test_solve_erro_amigavel():
