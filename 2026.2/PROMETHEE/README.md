@@ -4,16 +4,16 @@ Projeto da disciplina Sistemas de Apoio à Decisão (CIN0192), CIn-UFPE, 2026.2,
 
 Aplicação web para apoiar qualquer escolha entre várias opções: você cadastra as alternativas e os critérios, ajusta os pesos e vê o ranking que os métodos montam. O núcleo é o PROMETHEE I e II, e o resultado também é comparado com TOPSIS e soma ponderada. O sistema replica o exemplo das 6 usinas hidrelétricas do artigo de Brans, Vincke e Mareschal (1986) e inclui o plano GAIA e uma análise de sensibilidade dos pesos.
 
-- Aplicação: https://SEU-PROJETO.vercel.app (preencher depois do deploy)
-- API: https://SEU-SERVICO.onrender.com/docs (preencher depois do deploy)
+- Aplicação: https://promethee-sad.vercel.app
+- API: https://promethee-api.onrender.com/docs (plano gratuito do Render: a primeira chamada pode levar até 1 minuto)
 - Artigo base: BRANS, J. P.; VINCKE, Ph.; MARESCHAL, B. How to select and how to rank projects: the PROMETHEE method. *European Journal of Operational Research*, v. 24, n. 2, p. 228-238, 1986. DOI: [10.1016/0377-2217(86)90044-5](https://doi.org/10.1016/0377-2217(86)90044-5)
 
 ## Equipe
 
-- Daniel Ramos (preencher@cin.ufpe.br)
-- Felipe Leite (preencher@cin.ufpe.br)
-- Matheus Henrique (preencher@cin.ufpe.br)
-- Matheus Stepple (preencher@cin.ufpe.br)
+- Daniel Ramos
+- Felipe Leite
+- Matheus Henrique
+- Matheus Stepple
 
 ## Funcionalidades
 
