@@ -2,7 +2,7 @@
 
 Projeto da disciplina Sistemas de Apoio à Decisão (CIN0192), CIn-UFPE, 2026.2, Prof. Adiel Filho.
 
-Aplicação web que implementa os métodos PROMETHEE I e II para ordenar alternativas avaliadas em vários critérios. O sistema replica o exemplo das 6 usinas hidrelétricas do artigo de Brans, Vincke e Mareschal (1986). Também inclui o plano GAIA e uma análise de sensibilidade dos pesos.
+Aplicação web para apoiar qualquer escolha entre várias opções: você cadastra as alternativas e os critérios, ajusta os pesos e vê o ranking que os métodos montam. O núcleo é o PROMETHEE I e II, e o resultado também é comparado com TOPSIS e soma ponderada. O sistema replica o exemplo das 6 usinas hidrelétricas do artigo de Brans, Vincke e Mareschal (1986) e inclui o plano GAIA e uma análise de sensibilidade dos pesos.
 
 - Aplicação: https://SEU-PROJETO.vercel.app (preencher depois do deploy)
 - API: https://SEU-SERVICO.onrender.com/docs (preencher depois do deploy)
@@ -17,7 +17,10 @@ Aplicação web que implementa os métodos PROMETHEE I e II para ordenar alterna
 
 ## Funcionalidades
 
+- Página inicial com a ideia do método em poucos passos e exemplos de várias decisões (atacante, usina, notebook, apartamento)
+- Página própria do exemplo do artigo, com a conta passo a passo (um duelo entre duas usinas, os fluxos e a conferência com os valores publicados)
 - Tabela editável de alternativas e critérios
+- Pesos ajustáveis por controle deslizante, com o sentido de cada critério (maior ou menor é melhor)
 - Importação dos dados por CSV
 - As 6 funções de preferência do artigo (usual, forma em U, forma em V, nível, V com indiferença e gaussiana), com os parâmetros q, p e s
 - PROMETHEE II: ranking completo pelo fluxo líquido
@@ -25,6 +28,7 @@ Aplicação web que implementa os métodos PROMETHEE I e II para ordenar alterna
 - Matriz de preferência π(a, b)
 - Plano GAIA (PCA dos fluxos unicritério)
 - Análise de sensibilidade: simulação de pesos e intervalos de estabilidade de cada peso
+- Comparação com outros métodos: TOPSIS e soma ponderada também fazem o ranking, e cada método "vota" no seu 1º lugar
 - Comparação entre os valores publicados e os calculados nos dois exemplos
 - Exportação do relatório em PDF e dos resultados em CSV
 
@@ -32,6 +36,7 @@ Exemplos incluídos:
 
 - `usinas_1986`: exemplo das 6 usinas do artigo
 - `atacantes`: exemplo que a equipe usou no seminário (escolha de um atacante entre 6 jogadores)
+- Notebook e apartamento: exemplos ilustrativos criados pela equipe, só no frontend (`src/lib/presets.ts`)
 
 ## Tecnologias
 
@@ -49,6 +54,7 @@ Exemplos incluídos:
       promethee.py     implementação do método
       gaia.py          plano GAIA
       sensitivity.py   análise de sensibilidade
+      comparacao.py    TOPSIS, soma ponderada e votação do 1º lugar
       io_csv.py        leitura e escrita de CSV
       report_pdf.py    relatório em PDF
       schemas.py       modelos da API
@@ -56,9 +62,9 @@ Exemplos incluídos:
     data/              exemplos em JSON
     tests/
   frontend/
-    src/app/           página principal
-    src/components/    componentes da interface
-    src/lib/           chamadas à API e funções auxiliares
+    src/app/           página principal (cada tela tem um endereço: #inicio, #alternativas, #criterios, #resultado, #artigo)
+    src/components/    componentes da interface (Landing, Article, Champion, editores, gráficos)
+    src/lib/           chamadas à API, exemplos extras e funções auxiliares
   docs/replicacao.md   comparação com o artigo
   render.yaml          configuração do Render
 ```
@@ -129,10 +135,13 @@ O app abre em http://localhost:3000. O arquivo `.env.local` define `NEXT_PUBLIC_
 
 ## Como usar
 
-1. Em "1. Dados", carregue um dos exemplos, importe um CSV ou preencha a tabela.
-2. Em "2. Critérios", defina o peso, o sentido (maximizar ou minimizar) e a função de preferência de cada critério, com os parâmetros q, p ou s quando a função pedir.
-3. O ranking é recalculado automaticamente. Logo abaixo aparecem o PROMETHEE I, a matriz π, o plano GAIA e a análise de sensibilidade.
-4. Em "Exportar", baixe o relatório em PDF ou os resultados em CSV.
+1. Na tela inicial, clique em "Começar análise" ou escolha um dos exemplos (atacante, usina, notebook, apartamento).
+2. No passo "Alternativas", edite a tabela, adicione opções e critérios, carregue um exemplo ou importe um CSV.
+3. No passo "Critérios", ajuste o peso de cada critério e diga se é melhor ter mais ou menos. Em "Ajuste fino" dá para escolher a função de preferência e os parâmetros q, p ou s.
+4. No passo "Resultado", aparece a melhor escolha, o pódio e uma tabela com a posição de cada opção em cada método (PROMETHEE II, PROMETHEE I, TOPSIS e soma ponderada), com a contagem de votos. Abaixo ficam o ranking do PROMETHEE II e o grafo do PROMETHEE I. A matriz π, o plano GAIA e a sensibilidade ficam em "Mais detalhes".
+5. Baixe o relatório em PDF ou os resultados em CSV pelos botões do resultado.
+
+O link "Exemplo do artigo" abre a replicação do caso das usinas explicada passo a passo.
 
 ### Formato do CSV
 
@@ -161,7 +170,7 @@ A primeira coluna é o rótulo da linha. As linhas `peso`, `sentido`, `funcao`, 
 | GET | `/health` | status da API |
 | GET | `/api/examples` | lista os exemplos |
 | GET | `/api/examples/{id}` | dados de um exemplo |
-| POST | `/api/solve` | calcula PROMETHEE I e II, GAIA e sensibilidade |
+| POST | `/api/solve` | calcula PROMETHEE I e II, GAIA, sensibilidade e a comparação com TOPSIS e soma ponderada |
 | POST | `/api/import/csv` | lê um CSV (campo `file`) |
 | POST | `/api/export/csv` | resultado em CSV |
 | POST | `/api/export/pdf` | relatório em PDF |
@@ -186,4 +195,5 @@ Frontend na Vercel:
 - BRANS, J. P.; VINCKE, Ph.; MARESCHAL, B. How to select and how to rank projects: the PROMETHEE method. *European Journal of Operational Research*, v. 24, p. 228-238, 1986.
 - BRANS, J. P.; VINCKE, Ph. A preference ranking organisation method. *Management Science*, v. 31, n. 6, p. 647-656, 1985.
 - BRANS, J. P.; MARESCHAL, B. PROMETHEE methods. In: FIGUEIRA, J.; GRECO, S.; EHRGOTT, M. (ed.). *Multiple Criteria Decision Analysis: State of the Art Surveys*. Springer, 2005. p. 163-196.
+- HWANG, C. L.; YOON, K. *Multiple Attribute Decision Making: Methods and Applications*. Springer, 1981. (TOPSIS)
 - BEHZADIAN, M. et al. PROMETHEE: a comprehensive literature review on methodologies and applications. *European Journal of Operational Research*, v. 200, n. 1, p. 198-215, 2010.
