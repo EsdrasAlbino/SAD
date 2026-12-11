@@ -65,7 +65,7 @@ export function DataEditor({ draft, onChange }: { draft: Draft; onChange: (d: Dr
                     <span className="text-[11px] font-medium text-muted tabular">f{j + 1}</span>
                     <span
                       className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
-                        c.sense === "max" ? "bg-accent-soft text-accent" : "bg-neg-soft text-neg"
+                        c.sense === "max" ? "bg-accent-soft text-link" : "bg-neg-soft text-neg"
                       }`}
                       title={c.sense === "max" ? "Maior é melhor" : "Menor é melhor"}
                     >
@@ -75,7 +75,7 @@ export function DataEditor({ draft, onChange }: { draft: Draft; onChange: (d: Dr
                       type="button"
                       onClick={() => removeCrit(j)}
                       disabled={draft.criteria.length <= 1}
-                      className="ml-auto rounded px-1 text-muted hover:bg-white hover:text-red-700 disabled:invisible"
+                      className="ml-auto rounded px-1 text-muted hover:bg-panel hover:text-red-400 disabled:invisible"
                       aria-label={`Remover critério ${c.name}`}
                       title="Remover critério"
                     >
@@ -110,7 +110,7 @@ export function DataEditor({ draft, onChange }: { draft: Draft; onChange: (d: Dr
                       inputMode="decimal"
                       value={draft.matrix[i]?.[j] ?? ""}
                       onChange={(e) => setCell(i, j, e.target.value)}
-                      className={`${inputClass} h-8 text-right`}
+                      className={`${inputClass} tabular h-8 text-right`}
                       aria-label={`${alt} em ${c.name}`}
                       placeholder="-"
                     />
@@ -121,7 +121,7 @@ export function DataEditor({ draft, onChange }: { draft: Draft; onChange: (d: Dr
                     type="button"
                     onClick={() => removeAlt(i)}
                     disabled={draft.alternatives.length <= 2}
-                    className="rounded px-1.5 text-muted hover:bg-canvas hover:text-red-700 disabled:invisible"
+                    className="rounded px-1.5 text-muted hover:bg-raised hover:text-red-400 disabled:invisible"
                     aria-label={`Remover alternativa ${alt}`}
                     title="Remover alternativa"
                   >
@@ -134,11 +134,11 @@ export function DataEditor({ draft, onChange }: { draft: Draft; onChange: (d: Dr
         </table>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" onClick={addAlt} className="text-sm font-medium text-accent hover:underline">
+        <button type="button" onClick={addAlt} className="text-sm font-medium text-link hover:underline">
           + Alternativa
         </button>
         <span className="text-line">|</span>
-        <button type="button" onClick={addCrit} className="text-sm font-medium text-accent hover:underline">
+        <button type="button" onClick={addCrit} className="text-sm font-medium text-link hover:underline">
           + Critério
         </button>
         <span className="ml-auto text-xs text-muted">Aceita vírgula ou ponto como decimal.</span>

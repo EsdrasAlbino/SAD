@@ -6,12 +6,15 @@ export function PreferenceCurve({
   p,
   s,
   maxDiff,
+  mark,
 }: {
   fn: number;
   q: number | null;
   p: number | null;
   s: number | null;
   maxDiff: number;
+  // diferença a destacar com um ponto na curva
+  mark?: number;
 }) {
   const W = 220;
   const H = 92;
@@ -35,21 +38,24 @@ export function PreferenceCurve({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Curva da função de preferência">
-      <line x1={pad.l} y1={y(0)} x2={W - pad.r} y2={y(0)} stroke="#c9ced5" />
-      <line x1={pad.l} y1={y(0)} x2={pad.l} y2={pad.t} stroke="#c9ced5" />
-      <line x1={pad.l} y1={y(1)} x2={W - pad.r} y2={y(1)} stroke="#eef0f2" strokeDasharray="3 3" />
-      <text x={pad.l - 5} y={y(1) + 3} fontSize="9" textAnchor="end" fill="#5b6573">1</text>
-      <text x={pad.l - 5} y={y(0) + 3} fontSize="9" textAnchor="end" fill="#5b6573">0</text>
+      <line x1={pad.l} y1={y(0)} x2={W - pad.r} y2={y(0)} stroke="#3a4458" />
+      <line x1={pad.l} y1={y(0)} x2={pad.l} y2={pad.t} stroke="#3a4458" />
+      <line x1={pad.l} y1={y(1)} x2={W - pad.r} y2={y(1)} stroke="#1d2433" strokeDasharray="3 3" />
+      <text x={pad.l - 5} y={y(1) + 3} fontSize="9" textAnchor="end" fill="#8d97ab">1</text>
+      <text x={pad.l - 5} y={y(0) + 3} fontSize="9" textAnchor="end" fill="#8d97ab">0</text>
       {marks.map((m) => (
         <g key={m.label}>
-          <line x1={x(m.v)} x2={x(m.v)} y1={y(0)} y2={pad.t} stroke="#d6dade" strokeDasharray="2 3" />
-          <text x={x(m.v)} y={H - 6} fontSize="10" textAnchor="middle" fill="#5b6573" fontStyle="italic">
+          <line x1={x(m.v)} x2={x(m.v)} y1={y(0)} y2={pad.t} stroke="#3a4458" strokeDasharray="2 3" />
+          <text x={x(m.v)} y={H - 6} fontSize="10" textAnchor="middle" fill="#8d97ab" fontStyle="italic">
             {m.label}
           </text>
         </g>
       ))}
-      <text x={W - pad.r} y={H - 6} fontSize="9" textAnchor="end" fill="#8a93a0">diferença d →</text>
-      <path d={path} fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinejoin="round" />
+      <text x={W - pad.r} y={H - 6} fontSize="9" textAnchor="end" fill="#8d97ab">diferença d →</text>
+      <path d={path} fill="none" stroke="var(--color-link)" strokeWidth="2" strokeLinejoin="round" />
+      {mark !== undefined && mark > 0 && (
+        <circle cx={x(mark)} cy={y(preference(mark, fn, q ?? 0, p ?? 0, s ?? 1))} r="4.5" fill="var(--color-link)" stroke="var(--color-panel)" strokeWidth="2" />
+      )}
     </svg>
   );
 }

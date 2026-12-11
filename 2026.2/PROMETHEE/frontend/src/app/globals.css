@@ -1,21 +1,26 @@
 @import "tailwindcss";
 
+/* tema escuro: fundo azul-marinho quase preto, texto claro, azul-escuro nos destaques */
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-ink: #1c2430;
-  --color-muted: #5b6573;
-  --color-line: #e3e6ea;
-  --color-panel: #ffffff;
-  --color-canvas: #f6f7f8;
-  --color-accent: #0f766e;
-  --color-accent-soft: #e6f2f0;
-  --color-neg: #b45309;
-  --color-neg-soft: #fdf1e4;
-  --color-pi: #c2410c;
+  --color-ink: #eef1f6;
+  --color-muted: #8d97ab;
+  --color-line: #232b3b;
+  --color-panel: #10151f;
+  --color-raised: #171d2a;
+  --color-canvas: #0a0e17;
+  --color-accent: #1d3f9e;
+  --color-accent-hover: #2a52c2;
+  --color-accent-soft: #15224a;
+  --color-link: #8fb0ff;
+  --color-neg: #e08a4f;
+  --color-neg-soft: #36210f;
+  --color-pi: #f0915a;
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
@@ -27,16 +32,79 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* números em fonte mono, como num placar */
 .tabular {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 input[type="range"] {
-  accent-color: var(--color-accent);
+  accent-color: var(--color-link);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* troca de tema no topo da página inicial: a frase sai por cima e a nova entra por baixo, como um letreiro */
+.roll {
+  transition:
+    transform 700ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.roll.is-leaving {
+  transform: translateY(-105%);
+  opacity: 0;
+}
+
+.roll.is-leaving-soft {
+  opacity: 0.25;
+}
+
+.roll-in {
+  animation: roll-in 950ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes roll-in {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+/* linha que vai enchendo no exemplo ativo até trocar de tema */
+.chip-timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--color-link);
+  transform-origin: left;
+  animation: chip-timer linear forwards;
+}
+
+@keyframes chip-timer {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .roll-in,
+  .chip-timer {
+    animation: none;
+  }
+  .chip-timer {
+    display: none;
+  }
+  .roll {
+    transition: none;
   }
 }

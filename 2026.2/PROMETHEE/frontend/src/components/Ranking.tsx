@@ -3,15 +3,10 @@ import type { Result } from "@/lib/types";
 
 export function Ranking({ result }: { result: Result }) {
   const max = Math.max(...result.ranking.map((r) => Math.abs(r.phi)), 1e-9);
-  const best = result.ranking[0];
   return (
     <div>
-      <p className="mb-4 text-base">
-        1º lugar: <strong className="font-medium">{best.alternative}</strong> (φ ={" "}
-        <span className="tabular">{br(best.phi, 3, true)}</span>)
-      </p>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] text-sm">
+        <table className="w-full min-w-[380px] text-sm">
           <thead>
             <tr className="border-b border-line text-left text-xs text-muted">
               <th className="py-2 pr-2 font-medium">#</th>
@@ -23,7 +18,7 @@ export function Ranking({ result }: { result: Result }) {
                 φ⁻
               </th>
               <th className="py-2 pr-4 text-right font-medium">φ</th>
-              <th className="w-[38%] py-2 font-medium">
+              <th className="w-[30%] py-2 font-medium">
                 <span className="sr-only">Gráfico do saldo</span>
               </th>
             </tr>

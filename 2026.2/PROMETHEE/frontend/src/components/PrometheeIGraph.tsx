@@ -48,7 +48,7 @@ export function PrometheeIGraph({ result }: { result: Result }) {
         aria-label="Grafo do PROMETHEE I">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M0,0 L10,5 L0,10 z" fill="#8a93a0" />
+            <path d="M0,0 L10,5 L0,10 z" fill="#8d97ab" />
           </marker>
         </defs>
         {edges.map(([a, b]) => {
@@ -60,7 +60,7 @@ export function PrometheeIGraph({ result }: { result: Result }) {
           return (
             <line key={`${a}-${b}`} x1={p1.x + (dx / len) * R} y1={p1.y + (dy / len) * R}
               x2={p2.x - (dx / len) * (R + 3)} y2={p2.y - (dy / len) * (R + 3)}
-              stroke="#8a93a0" strokeWidth="1.5" markerEnd="url(#arrow)" />
+              stroke="#8d97ab" strokeWidth="1.5" markerEnd="url(#arrow)" />
           );
         })}
         {incomparable.map(([a, b]) => {
@@ -74,9 +74,9 @@ export function PrometheeIGraph({ result }: { result: Result }) {
         })}
         {result.alternatives.map((name, a) => (
           <g key={name}>
-            <circle cx={pos[a].x} cy={pos[a].y} r={R} fill={incSet.has(name) ? "#fdf1e4" : "#e6f2f0"}
-              stroke={incSet.has(name) ? "var(--color-neg)" : "var(--color-accent)"} strokeWidth="1.5" />
-            <text x={pos[a].x} y={pos[a].y + 4} textAnchor="middle" fontSize="12" fontWeight="600" fill="#1c2430">
+            <circle cx={pos[a].x} cy={pos[a].y} r={R} fill={incSet.has(name) ? "#36210f" : "#15224a"}
+              stroke={incSet.has(name) ? "var(--color-neg)" : "var(--color-link)"} strokeWidth="1.5" />
+            <text x={pos[a].x} y={pos[a].y + 4} textAnchor="middle" fontSize="12" fontWeight="600" fill="#eef1f6">
               {name.length > 6 ? `${name.slice(0, 5)}…` : name}
             </text>
             <title>{name}</title>

@@ -85,6 +85,23 @@ export interface Result {
     explained_variance: number[];
   };
   stability: Stability[];
+  comparison: Comparison;
+}
+
+export interface MethodResult {
+  id: string;
+  name: string;
+  description: string;
+  scores: Record<string, number> | null;
+  ranking: string[];
+  top: string[];
+}
+
+export interface Comparison {
+  methods: MethodResult[];
+  votes: Record<string, number>;
+  champion: string;
+  unanimous: boolean;
 }
 
 // estado do formulário (strings para aceitar vírgula e campo vazio)

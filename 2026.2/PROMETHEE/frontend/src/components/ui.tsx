@@ -2,23 +2,28 @@ import type { ReactNode } from "react";
 
 export function Section({
   id,
+  num,
   title,
   lead,
   actions,
   children,
 }: {
   id: string;
+  num?: number;
   title: string;
   lead?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="rounded-lg border border-line bg-panel p-5 sm:p-6">
+    <section id={id} className="rounded-md border border-line bg-panel p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
-          <h2 className="text-lg font-medium text-ink">{title}</h2>
-          {lead && <p className="mt-1 text-sm leading-relaxed text-muted">{lead}</p>}
+          <h2 className="text-lg font-semibold text-ink">
+            {num !== undefined && `${num}. `}
+            {title}
+          </h2>
+          {lead && <p className="mt-1.5 text-sm leading-relaxed text-muted">{lead}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </div>
@@ -43,11 +48,11 @@ export function Button({
   title?: string;
 }) {
   const base =
-    "inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex h-9 items-center gap-1.5 rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:cursor-not-allowed disabled:opacity-50";
   const styles = {
-    primary: "bg-accent text-white hover:bg-[#0b5f58]",
-    secondary: "border border-line bg-white text-ink hover:bg-canvas",
-    ghost: "text-muted hover:bg-canvas hover:text-ink",
+    primary: "bg-accent text-white hover:bg-accent-hover",
+    secondary: "border border-line bg-panel text-ink hover:bg-raised",
+    ghost: "text-muted hover:bg-raised hover:text-ink",
   }[variant];
   return (
     <button type={type} onClick={onClick} disabled={disabled} title={title} className={`${base} ${styles}`}>
@@ -69,16 +74,16 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export const inputClass =
-  "h-9 w-full rounded-md border border-line bg-white px-2.5 text-sm text-ink tabular placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+  "h-9 w-full rounded-lg border border-line bg-panel px-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-link focus:outline-none focus:ring-2 focus:ring-link/20";
 
 export function Notice({ tone = "info", children }: { tone?: "info" | "error" | "warn"; children: ReactNode }) {
   const styles = {
-    info: "border-accent/30 bg-accent-soft text-ink",
-    error: "border-red-300 bg-red-50 text-red-900",
-    warn: "border-amber-300 bg-amber-50 text-amber-950",
+    info: "border-accent bg-accent-soft text-ink",
+    error: "border-red-900/60 bg-red-950/40 text-red-200",
+    warn: "border-amber-900/60 bg-amber-950/40 text-amber-100",
   }[tone];
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={`rounded-lg border px-4 py-3 text-sm ${styles}`}>
+    <div role={tone === "error" ? "alert" : "status"} className={`rounded-md border px-4 py-3 text-sm ${styles}`}>
       {children}
     </div>
   );

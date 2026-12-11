@@ -5,7 +5,7 @@ import { br } from "@/lib/format";
 import type { Result } from "@/lib/types";
 import { Button } from "./ui";
 
-const PALETTE = ["#0f766e", "#c2410c", "#4f46e5", "#a16207", "#be185d", "#0369a1", "#4d7c0f", "#7c3aed"];
+const PALETTE = ["#5b8def", "#e07a5f", "#4fb3a0", "#c9a227", "#d46a9a", "#7fb3d5", "#b46ddb", "#9aa5b8"];
 
 // phi é linear nos pesos, então dá para simular no próprio navegador
 export function Sensitivity({ result, onApply }: { result: Result; onApply: (weights: number[]) => void }) {
@@ -77,7 +77,7 @@ export function Sensitivity({ result, onApply }: { result: Result; onApply: (wei
                 <td className="py-1.5 font-medium">{r.name}</td>
                 <td className="py-1.5 text-right tabular">{br(r.phi, 3, true)}</td>
                 <td className="py-1.5 text-right tabular">
-                  {r.move > 0 && <span className="text-accent">▲ {r.move}</span>}
+                  {r.move > 0 && <span className="text-link">▲ {r.move}</span>}
                   {r.move < 0 && <span className="text-neg">▼ {-r.move}</span>}
                   {r.move === 0 && <span className="text-muted">-</span>}
                 </td>
@@ -108,7 +108,7 @@ export function Sensitivity({ result, onApply }: { result: Result; onApply: (wei
                 key={j}
                 onClick={() => setSelected(j)}
                 className={`cursor-pointer border-b border-line/70 last:border-0 ${
-                  j === selected ? "bg-accent-soft" : "hover:bg-canvas"
+                  j === selected ? "bg-accent-soft" : "hover:bg-raised"
                 }`}
                 aria-selected={j === selected}
               >
@@ -154,19 +154,19 @@ function WeightChart({ st }: { st: Result["stability"][number] }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mt-5 h-auto w-full" role="img"
       aria-label={`Saldo de cada alternativa conforme o peso de ${st.criterion}`}>
-      <rect x={X(a)} y={pad.t} width={X(b) - X(a)} height={H - pad.t - pad.b} fill="#e6f2f0" />
-      <line x1={pad.l} x2={W - pad.r} y1={Y(0)} y2={Y(0)} stroke="#c9ced5" />
-      <line x1={X(st.weight)} x2={X(st.weight)} y1={pad.t} y2={H - pad.b} stroke="#1c2430" strokeDasharray="3 3" />
+      <rect x={X(a)} y={pad.t} width={X(b) - X(a)} height={H - pad.t - pad.b} fill="#15224a" />
+      <line x1={pad.l} x2={W - pad.r} y1={Y(0)} y2={Y(0)} stroke="#3a4458" />
+      <line x1={X(st.weight)} x2={X(st.weight)} y1={pad.t} y2={H - pad.b} stroke="#eef1f6" strokeDasharray="3 3" />
       {[0, 0.25, 0.5, 0.75, 1].map((t) => (
-        <text key={t} x={X(t)} y={H - pad.b + 14} fontSize="10" textAnchor="middle" fill="#5b6573">
+        <text key={t} x={X(t)} y={H - pad.b + 14} fontSize="10" textAnchor="middle" fill="#8d97ab">
           {t * 100}%
         </text>
       ))}
-      <text x={(pad.l + W - pad.r) / 2} y={H - 4} fontSize="10" textAnchor="middle" fill="#5b6573">
+      <text x={(pad.l + W - pad.r) / 2} y={H - 4} fontSize="10" textAnchor="middle" fill="#8d97ab">
         peso de {st.criterion}
       </text>
       {[lo, 0, hi].map((v) => (
-        <text key={v} x={pad.l - 6} y={Y(v) + 3} fontSize="10" textAnchor="end" fill="#5b6573">
+        <text key={v} x={pad.l - 6} y={Y(v) + 3} fontSize="10" textAnchor="end" fill="#8d97ab">
           {br(v, 2)}
         </text>
       ))}

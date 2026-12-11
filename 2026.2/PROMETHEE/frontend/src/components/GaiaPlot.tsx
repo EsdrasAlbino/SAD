@@ -18,24 +18,24 @@ export function GaiaPlot({ result }: { result: Result }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,440px)_1fr]">
-      <svg viewBox={`0 0 ${S} ${S}`} className="h-auto w-full rounded-lg border border-line bg-white" role="img"
+      <svg viewBox={`0 0 ${S} ${S}`} className="h-auto w-full rounded-lg border border-line bg-panel" role="img"
         aria-label="Mapa GAIA">
         <defs>
           <marker id="gaia-crit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0,0 L10,5 L0,10 z" fill="#8a93a0" />
+            <path d="M0,0 L10,5 L0,10 z" fill="#8d97ab" />
           </marker>
           <marker id="gaia-pi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M0,0 L10,5 L0,10 z" fill="var(--color-pi)" />
           </marker>
         </defs>
-        <line x1={0} x2={S} y1={c} y2={c} stroke="#eef0f2" />
-        <line y1={0} y2={S} x1={c} x2={c} stroke="#eef0f2" />
+        <line x1={0} x2={S} y1={c} y2={c} stroke="#1d2433" />
+        <line y1={0} y2={S} x1={c} x2={c} stroke="#1d2433" />
         {g.criteria.map(([x, y], j) => (
           <g key={j}>
-            <line x1={c} y1={c} x2={X(x * critScale)} y2={Y(y * critScale)} stroke="#8a93a0" strokeWidth="1.3"
+            <line x1={c} y1={c} x2={X(x * critScale)} y2={Y(y * critScale)} stroke="#8d97ab" strokeWidth="1.3"
               markerEnd="url(#gaia-crit)" />
             <text x={X(x * critScale * 1.12)} y={Y(y * critScale * 1.12) + 4} fontSize="11" textAnchor="middle"
-              fill="#5b6573">
+              fill="#8d97ab">
               f{j + 1}
             </text>
             <title>{result.criteria[j]}</title>
@@ -49,8 +49,8 @@ export function GaiaPlot({ result }: { result: Result }) {
         </text>
         {g.alternatives.map(([x, y], a) => (
           <g key={a}>
-            <circle cx={X(x)} cy={Y(y)} r="5" fill="var(--color-accent)" />
-            <text x={X(x)} y={Y(y) - 9} fontSize="12" textAnchor="middle" fontWeight="600" fill="#1c2430">
+            <circle cx={X(x)} cy={Y(y)} r="5" fill="var(--color-link)" />
+            <text x={X(x)} y={Y(y) - 9} fontSize="12" textAnchor="middle" fontWeight="600" fill="#eef1f6">
               {result.alternatives[a]}
             </text>
           </g>

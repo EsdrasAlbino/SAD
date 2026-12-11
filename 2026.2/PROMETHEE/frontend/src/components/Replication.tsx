@@ -35,7 +35,7 @@ export function Replication({ published, result }: { published: Published; resul
   const deltaOk = published.gaia_delta === undefined || Math.abs(published.gaia_delta - result.gaia.delta) <= 0.001;
 
   const Check = ({ ok }: { ok: boolean }) =>
-    ok ? <span className="font-semibold text-accent">✓ igual</span> : <span className="font-semibold text-red-700">✗ diferente</span>;
+    ok ? <span className="font-semibold text-link">✓ igual</span> : <span className="font-semibold text-red-400">✗ diferente</span>;
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
